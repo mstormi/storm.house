@@ -143,10 +143,6 @@ else
   timezone_consistency_check
   openhabian_console_check
   openhabian_update_check
-  zram_autoupdate
-  jsscripting_npm_check "openhab"
-  jsscripting_npm_check "openhab_rules_tools"
-  frontail_remove
   while show_main_menu; do
     true
   done
