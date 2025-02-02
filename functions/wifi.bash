@@ -117,6 +117,10 @@ configure_wifi() {
 ##
 ##    setup_hotspot(String option)
 ##
+
+
+
+
 setup_hotspot() {
   if [[ $1 == "install" ]]; then
     # manage networking through network manager
