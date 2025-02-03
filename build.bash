@@ -176,7 +176,6 @@ offline_install_modifications() {
     mount -o rw -t ext4 "/dev/mapper/${loopPrefix}p2" "$mountFolder"
     mount -o rw -t vfat "/dev/mapper/${loopPrefix}p1" "${mountFolder}/boot"
     ensure_image_exec "$mountFolder"
-    #set -x
     #systemd-nspawn --directory="$2" /opt/openhabian/build-image/offline-install-modifications.bash &> /dev/null
     systemd-nspawn --directory="$2" /opt/openhabian/build-image/offline-install-modifications.bash
     sync
