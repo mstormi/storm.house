@@ -4,7 +4,6 @@
 export BASEDIR="/opt/openhabian"
 export DEBIAN_FRONTEND="noninteractive"
 export PREOFFLINE="1"
-set -x
 
 source /opt/openhabian/functions/helpers.bash
 source /opt/openhabian/functions/java-jre.bash
