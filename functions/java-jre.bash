@@ -167,7 +167,7 @@ adoptium_install_apt() {
     cond_redirect java_alternatives_reset
     if ! cond_redirect java_apt_install adoptium-ca-certificates; then echo "FAILED (install Java certificate)"; return 1; fi
     if ! cond_redirect java_apt_install java-common libxi6 libxrender1 libxtst6; then echo "FAILED (install Java commons)"; return 1; fi
-    if [[ $(getconf LONG_BIT) == 32 ]]; then
+    if [[ "${1}" == "21" ]] && [[ $(getconf LONG_BIT) == 32 ]]; then
       if ! cond_redirect dpkg -i --force-confold "${cachedir}/${cachefile}"; then echo "FAILED (install experimental JVM pkg)"; return 1; fi
       if [[ -n "$INTERACTIVE" ]]; then
         whiptail --title "unsupported JVM was installed" --msgbox "${Java32bitMsg}" 9 80
