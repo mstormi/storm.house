@@ -255,6 +255,7 @@ The ESPHome configuration files are secured by the openHABbian backup function. 
 **Major Upgrades from versions 2026.5.0 and earlier &rarr; 2026.6.0 and later.** <br/> The update script completely removes ESPHome during this process. The ESPHome configuration files are **NOT** removed. <br/>
 Afterwards, the installation script must be run manually again to install the latest version of the ESP Home Device Builder. 
 -   Grott Proxy server for [Growatt binding](https://www.openhab.org/addons/bindings/growatt/#grott-application-installation-and-setup)
+-   [Claude Code](https://claude.com/claude-code) - lets storm.house support analyse reported problems directly on the instance (menu 2G). Installed by default for the user configured by `username` (64 bit systems only), see `claudecode` below. No credentials are stored; whoever analyses logs in within the session.
 
 ## First boot configuration
 
@@ -302,6 +303,17 @@ Download a public SSH key from a given URL and authorize the owner of the key to
 ::: details Example
 ```
 adminkeyurl="https://example.com/mysshkey.pub"
+```
+:::
+
+#### `claudecode`
+
+Install Claude Code for the user configured by `username` during the unattended installation (`enable`, default) or not (`disable`).
+Support uses it to analyse reported problems on the instance (access via VPN/SSH, see `adminkeyurl`). Do not put any credentials here, the login happens within the session.
+
+::: details Example
+```
+claudecode=disable
 ```
 :::
 
