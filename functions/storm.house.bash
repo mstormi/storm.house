@@ -863,10 +863,25 @@ install_extras() {
 ##    install_claude_code(String action)
 ##
 install_claude_code() {
-  local userName="${username:-openhabian}"
-  local installText="Claude Code (Anthropic) wird für den Benutzer ${userName} installiert.\\nDamit können Sie sich in natürlicher Sprache mit Claude über Ihr System unterhalten: Lassen Sie sich die Funktionsweise des EMS erklären und beobachtetes Verhalten analysieren, z. B. wenn die Heizungs- oder Batteriesteuerung nicht wie erwartet arbeitet. Auch der storm.house-Support kann damit Ihre Instanz analysieren (Zugang über VPN/SSH).\\n\\nStart: per SSH als ${userName} anmelden und claude aufrufen. Nötig ist ein eigenes Anthropic-Konto (Claude-Abo wie Pro oder API-Zugang).\\nEs werden keine Zugangsdaten gespeichert, die Anmeldung erfolgt erst in der jeweiligen Sitzung."
-  local removeText="Claude Code wird für den Benutzer ${userName} entfernt.\\nEinstellungen und Verlauf in ~/.claude bleiben erhalten und können bei Bedarf von Hand gelöscht werden."
+  local userName="${username}"
+  local installText removeText
   local homeDir
+
+  # Beim direkten Aufruf (ohne openhabian-setup.sh) ist $username nicht gesetzt:
+  # dann aus /etc/openhabian.conf lesen, sonst aufrufenden sudo-Benutzer bzw. UID 1000 nehmen
+  if [[ -z $userName ]]; then
+    userName="$(sed -n 's|^[[:space:]]*username=[[:space:]]*||p' /etc/openhabian.conf 2> /dev/null | tail -1 | tr -d "\"'[:space:]")"
+  fi
+  if [[ -z $userName ]] || ! id -u "$userName" &> /dev/null; then
+    if [[ -n $SUDO_USER ]] && [[ $SUDO_USER != "root" ]]; then
+      userName="$SUDO_USER"
+    else
+      userName="$(getent passwd 1000 | cut -d: -f1)"
+    fi
+  fi
+  userName="${userName:-openhabian}"
+  installText="Claude Code (Anthropic) wird für den Benutzer ${userName} installiert.\\nDamit können Sie sich in natürlicher Sprache mit Claude über Ihr System unterhalten: Lassen Sie sich die Funktionsweise des EMS erklären und beobachtetes Verhalten analysieren, z. B. wenn die Heizungs- oder Batteriesteuerung nicht wie erwartet arbeitet. Auch der storm.house-Support kann damit Ihre Instanz analysieren (Zugang über VPN/SSH).\\n\\nStart: per SSH als ${userName} anmelden und claude aufrufen. Nötig ist ein eigenes Anthropic-Konto (Claude-Abo wie Pro oder API-Zugang).\\nEs werden keine Zugangsdaten gespeichert, die Anmeldung erfolgt erst in der jeweiligen Sitzung."
+  removeText="Claude Code wird für den Benutzer ${userName} entfernt.\\nEinstellungen und Verlauf in ~/.claude bleiben erhalten und können bei Bedarf von Hand gelöscht werden."
 
   if [[ $1 != "install" ]] && [[ $1 != "remove" ]]; then return 1; fi
   if [[ $1 == "install" ]]; then
