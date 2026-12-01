@@ -1,5 +1,6 @@
 dir=openhab
 alias bcd='cd /var/lib/${dir}/backups'
+alias ki='cd /etc/${dir}/rules; claude'
 alias ecd='cd /var/lib/${dir}/etc'
 alias jscd='cd /var/lib/${dir}/jsondb'
 alias icd='cd /etc/${dir}/items'
