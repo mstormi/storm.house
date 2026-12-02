@@ -91,7 +91,6 @@ show_main_menu() {
     replace_logo
     upgrade_ems
     replace_logo
-    ui_bundle_update
     cond_redirect apt-mark hold openhab openhab-addons evcc
 
   elif [[ "$choice" == "04"* ]]; then
