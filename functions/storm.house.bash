@@ -813,6 +813,34 @@ replace_logo() {
     # shellcheck disable=SC2086
     if ! cond_redirect zip -d "$JAR" $precompressed; then echo "FAILED (remove precompressed logos)"; fi
   fi
+  # a running openHAB keeps serving the UI bundle from its cache until it is reloaded
+  ui_bundle_update
+}
+
+
+## Reload the openHAB main UI bundle so a modified JAR (e.g. replaced logo) is served.
+## openHAB runs bundles from its own copy in the cache (userdata/cache), so changes to
+## the JAR in runtime/system only take effect after 'bundle:update' (or a cache clean).
+## Skipped silently if openHAB is not running, the console key is missing or the UI
+## bundle is not installed yet (first start): openHAB then reads the new JAR anyway.
+##
+##    ui_bundle_update()
+##
+ui_bundle_update() {
+  local key="${OPENHAB_USERDATA:-/var/lib/openhab}/etc/openhab_rsa"
+  local console="/usr/bin/ssh -p 8101 -o StrictHostKeyChecking=no -o BatchMode=yes -o ConnectTimeout=10 -i ${key} openhab@localhost"
+  local bundle="Active.*org\\.openhab\\.ui\\s*$"
+
+  if ! systemctl -q is-active openhab || ! [[ -f $key ]]; then return 0; fi
+  # shellcheck disable=SC2086
+  if ! $console "bundle:list -s org.openhab.ui" 2> /dev/null | grep -q "$bundle"; then return 0; fi
+  echo -n "$(timestamp) [storm.house] Reloading openHAB UI bundle... "
+  # the console session is closed by the server while the bundle restarts, so check the result afterwards
+  # shellcheck disable=SC2086
+  cond_redirect $console "bundle:update org.openhab.ui"
+  sleep 5
+  # shellcheck disable=SC2086
+  if $console "bundle:list -s org.openhab.ui" 2> /dev/null | grep -q "$bundle"; then echo "OK"; else echo "FAILED"; return 1; fi
 }
 
 

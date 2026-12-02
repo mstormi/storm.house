@@ -97,13 +97,14 @@ show_main_menu() {
     import_openhab_config
 
   elif [[ "$choice" == "10"* ]]; then
-    choice2=$(whiptail --title "storm.house Configuration Tool $(get_git_revision)" --menu "Apply Improvements" 13 116 6 --cancel-button Back --ok-button Execute \
+    choice2=$(whiptail --title "storm.house Configuration Tool $(get_git_revision)" --menu "Apply Improvements" 14 116 7 --cancel-button Back --ok-button Execute \
     "11 | Packages"               "Install needed and recommended system packages" \
     "12 | Bash&Vim Settings"      "Update customized settings for bash, vim and nano" \
     "13 | System Tweaks"          "Add /srv mounts and update settings typical for openHAB" \
     "14 | Fix Permissions"        "Update file permissions of commonly used files and folders" \
     "15 | FireMotD"               "Upgrade the program behind the system overview on SSH login" \
     "16 | Samba"                  "Install the Samba file sharing service and set up openHAB shares" \
+    "17 | Reload UI"              "Reload the openHAB UI bundle (e.g. after replacing the logo in its JAR)" \
     3>&1 1>&2 2>&3)
     RET=$?
     if [ $RET -eq 1 ] || [ $RET -eq 255 ]; then return 0; fi
@@ -115,6 +116,7 @@ show_main_menu() {
       14\ *) permissions_corrections ;;
       15\ *) firemotd_setup ;;
       16\ *) samba_setup ;;
+      17\ *) ui_bundle_update ;;
       "") return 0 ;;
       *) whiptail --msgbox "An unsupported option was selected (probably a programming error):\\n  \"$choice2\"" 8 80 ;;
     esac
