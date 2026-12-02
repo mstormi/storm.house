@@ -816,6 +816,28 @@ replace_logo() {
 }
 
 
+## Reload the openHAB main UI bundle so a modified JAR (e.g. replaced logo) is served.
+## openHAB runs bundles from its own copy in the cache (userdata/cache), so changes to
+## the JAR in runtime/system only take effect after 'bundle:update' (or a cache clean).
+## Does nothing if openHAB is not running: after a package upgrade the cache is cleaned
+## anyway, otherwise run it again once openHAB is up.
+##
+##    ui_bundle_update()
+##
+ui_bundle_update() {
+  local console="/usr/bin/ssh -p 8101 -o StrictHostKeyChecking=no -o BatchMode=yes -i ${OPENHAB_USERDATA:-/var/lib/openhab}/etc/openhab_rsa openhab@localhost"
+
+  if ! systemctl -q is-active openhab; then return 0; fi
+  echo -n "$(timestamp) [storm.house] Reloading openHAB UI bundle... "
+  # the console session is closed by the server while the bundle restarts, so check the result afterwards
+  # shellcheck disable=SC2086
+  cond_redirect $console "bundle:update org.openhab.ui"
+  sleep 5
+  # shellcheck disable=SC2086
+  if $console "bundle:list -s org.openhab.ui" 2> /dev/null | grep -q "Active.*org\.openhab\.ui\s*$"; then echo "OK"; else echo "FAILED"; return 1; fi
+}
+
+
 ##
 ##    install_extras()
 ##
