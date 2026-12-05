@@ -1,12 +1,10 @@
-Hit tab to unselect buttons and scroll through the text using UP/DOWN or
-PGUP/PGDN. You can read these announcements again at any time in the main menu
-under 01 | Show news.
-
+(Shift-TAB und dann UP/DOWN oder PGUP/PGDN zum Scrollen)
 
 ## Intelligentere Batteriesteuerung ## November 2026
 Das EMS plant Ihre Batterie jetzt Viertelstunde für Viertelstunde voraus. Grundlage sind deutlich
-genauere Prognosen: Den Verbrauch schätzt das EMS aus den letzten sieben Tagen, die Wärmepumpe
-wird dabei getrennt berücksichtigt. Die Solarprognose berücksichtigt die Verschattung Ihrer Module
+genauere Prognosen: Den Verbrauch schätzt das EMS aus den letzten sieben Tagen, eine Wärmepumpe wird
+insoweit vorhanden dabei getrennt berücksichtigt.
+Die Solarprognose berücksichtigt die Verschattung Ihrer Module
 durch Gebäude oder Bäume (Horizont, auf Wunsch automatisch ermittelt) und passt sich im
 Tagesverlauf dem tatsächlichen Ertrag an.
 
@@ -30,17 +28,14 @@ lädt, berücksichtigt die Planung ebenfalls.
   (Solarspitzengesetz), macht das EMS vorher Platz in der Batterie und speichert den Überschuss,
   statt ihn unvergütet einzuspeisen. Das funktioniert mit jedem Stromtarif.
 
-Basis-System aktualisiert auf openHAB 5.2.4 und evcc 0.319.1. Das Update erneuert auch den
-evcc-Sponsortoken, den evcc für viele Wallboxen braucht.
+Basis-System aktualisiert auf openHAB 5.2.5 und evcc 0.320.1.
 
 ## Systemanalyse mit Claude Code ## November 2026
-Neue Installationen enthalten Claude Code (Anthropic) für den Standardbenutzer. Damit können Sie
-sich in natürlicher Sprache mit Claude über Ihr System unterhalten: Lassen Sie sich erklären, wie
-das EMS arbeitet, und analysieren, warum es sich gerade so verhält, zum Beispiel wenn die Heizungs-
-oder Batteriesteuerung nicht tut, was Sie erwarten. Melden Sie sich dazu per SSH als
-Standardbenutzer an und starten Sie `claude`. Sie brauchen ein eigenes Konto bei Anthropic, also
-ein Claude-Abo (z. B. Pro) oder einen API-Zugang. Auch der storm.house-Support kann damit Ihre
-Instanz direkt analysieren (Zugang über VPN/SSH wie bisher). Es werden keine Zugangsdaten
-gespeichert; die Anmeldung erfolgt erst in der jeweiligen Sitzung. Abschalten vor der Installation
-mit `claudecode=disable` in openhabian.conf, nachträglich installieren oder entfernen in
-openhabian-config unter 20 | Optional Components → 2G.
+Jetzt mit KI, aber anders: Neue Installationen enthalten Claude Code (Anthropic) für den Nutzer.
+Damit können Sie sich in natürlicher Sprache mit der KI im EMS über Ihr System unterhalten:
+Lassen Sie sich erklären, wie das EMS arbeitet, und analysieren, warum es sich gerade so verhält,
+wie es das gerade tut, zum Beispiel wenn die Heizungs- oder Batteriesteuerung nicht tut, was Sie erwarten.
+Melden Sie sich dazu per SSH als "admin" auf der Console an und starten Sie `ki`.
+Es werden keine Zugangsdaten gespeichert; die Anmeldung erfolgt erst in der jeweiligen Sitzung.
+Sie brauchen ein eigenes Konto bei Anthropic, also ein Claude-Abo (z. B. Pro), melden Sie sich
+beim Start mit "/login" an.
