@@ -1,63 +1,10 @@
-Hit tab to unselect buttons and scroll through the text using UP/DOWN or
-PGUP/PGDN. You can read these announcements again at any time in the main menu
-under 01 | Show news.
-
-## Repair for unreadable files on ZRAM ## December 27, 2026
-On systems where ZRAM was installed or updated since the end of November,
-files in /var/log and the openHAB persistence directory could become
-inaccessible ("Input/output error", "Operation not permitted").
-openHABian now offers to update ZRAM once when started. This fixes the cause
-and makes the affected files accessible again. openHAB is stopped during the
-update. In rare cases the contents of a file are lost, see
-/usr/local/share/zram-config/log/zram-config.log for such files.
-
-## One timezone for system and openHAB ## December 26, 2026
-openHAB now always uses the timezone of the operating system. openHABian
-no longer sets -Duser.timezone in /etc/default/openhab and removes such a
-setting when started, restarting openHAB if needed. The timezone in
-/etc/openhabian.conf is only applied at installation and is kept in sync
-with the system timezone. Use menu option 33 to change the timezone.
-If openHAB's regional settings use a different timezone, openHABian warns
-you: set it to the system timezone there or leave it empty.
-
-## Old package sources get repaired ## December 20, 2026
-When started, openHABian now removes the Debian unstable package source that
-older versions added to install Java on bookworm, and renews the signing key
-of the Homegear repository if it is missing or outdated. Both could make
-`apt-get update` fail with a NO_PUBKEY error.
-Java installed from unstable keeps working but no longer gets updates. Select
-Java 21 in menu 45 to change to Eclipse Temurin.
-
-## Java on bookworm now from Adoptium ## December 13, 2026
-On Debian/Raspberry Pi OS bookworm, openHABian installed OpenJDK 21 from
-Debian unstable (sid). Current unstable packages need a newer libc6, so
-that installation could hang or pull system packages from unstable.
-openHABian now installs Eclipse Temurin 21 or 25 from the Adoptium
-repository on bookworm instead, and removes the unstable package source
-when you install Java again from menu 45.
-Packages already installed from unstable stay installed. If that applies
-to you, we recommend reinstalling with the current openHABian image and
-restoring your configuration.
-
-## Java 25 available ## December 11, 2026
-openHAB 5.3 still recommends Java 21 but can also run on Java 25.
-You can now install OpenJDK 25 from menu option 45 or by setting
-java_opt=25 in /etc/openhabian.conf. This is optional and not needed
-for openHAB itself, but it helps if you also run other Java based tools
-that require Java 25 such as signal-cli.
-Java 21 remains the default.
-
-Java 11 can no longer be installed. Debian bookworm and trixie do not
-provide OpenJDK 11 any more, so the option was removed from menu 45 and
-java_opt=11 is no longer accepted. Your Java installation is not
-changed by this. If you still run Java 11, switch to Java 21 in menu 45.
-
-## 64 bit OS support only ## Aug 1, 2025
+(Shift-TAB und dann UP/DOWN oder PGUP/PGDN zum Scrollen)
 
 ## Intelligentere Batteriesteuerung ## November 2026
 Das EMS plant Ihre Batterie jetzt Viertelstunde für Viertelstunde voraus. Grundlage sind deutlich
-genauere Prognosen: Den Verbrauch schätzt das EMS aus den letzten sieben Tagen, die Wärmepumpe
-wird dabei getrennt berücksichtigt. Die Solarprognose berücksichtigt die Verschattung Ihrer Module
+genauere Prognosen: Den Verbrauch schätzt das EMS aus den letzten sieben Tagen, eine Wärmepumpe wird
+insoweit vorhanden dabei getrennt berücksichtigt.
+Die Solarprognose berücksichtigt die Verschattung Ihrer Module
 durch Gebäude oder Bäume (Horizont, auf Wunsch automatisch ermittelt) und passt sich im
 Tagesverlauf dem tatsächlichen Ertrag an.
 
@@ -81,17 +28,14 @@ lädt, berücksichtigt die Planung ebenfalls.
   (Solarspitzengesetz), macht das EMS vorher Platz in der Batterie und speichert den Überschuss,
   statt ihn unvergütet einzuspeisen. Das funktioniert mit jedem Stromtarif.
 
-Basis-System aktualisiert auf openHAB 5.2.4 und evcc 0.319.1. Das Update erneuert auch den
-evcc-Sponsortoken, den evcc für viele Wallboxen braucht.
+Basis-System aktualisiert auf openHAB 5.2.5 und evcc 0.320.1.
 
 ## Systemanalyse mit Claude Code ## November 2026
-Neue Installationen enthalten Claude Code (Anthropic) für den Standardbenutzer. Damit können Sie
-sich in natürlicher Sprache mit Claude über Ihr System unterhalten: Lassen Sie sich erklären, wie
-das EMS arbeitet, und analysieren, warum es sich gerade so verhält, zum Beispiel wenn die Heizungs-
-oder Batteriesteuerung nicht tut, was Sie erwarten. Melden Sie sich dazu per SSH als
-Standardbenutzer an und starten Sie `claude`. Sie brauchen ein eigenes Konto bei Anthropic, also
-ein Claude-Abo (z. B. Pro) oder einen API-Zugang. Auch der storm.house-Support kann damit Ihre
-Instanz direkt analysieren (Zugang über VPN/SSH wie bisher). Es werden keine Zugangsdaten
-gespeichert; die Anmeldung erfolgt erst in der jeweiligen Sitzung. Abschalten vor der Installation
-mit `claudecode=disable` in openhabian.conf, nachträglich installieren oder entfernen in
-openhabian-config unter 20 | Optional Components → 2G.
+Jetzt mit KI, aber anders: Neue Installationen enthalten Claude Code (Anthropic) für den Nutzer.
+Damit können Sie sich in natürlicher Sprache mit der KI im EMS über Ihr System unterhalten:
+Lassen Sie sich erklären, wie das EMS arbeitet, und analysieren, warum es sich gerade so verhält,
+wie es das gerade tut, zum Beispiel wenn die Heizungs- oder Batteriesteuerung nicht tut, was Sie erwarten.
+Melden Sie sich dazu per SSH als "admin" auf der Console an und starten Sie `ki`.
+Es werden keine Zugangsdaten gespeichert; die Anmeldung erfolgt erst in der jeweiligen Sitzung.
+Sie brauchen ein eigenes Konto bei Anthropic, also ein Claude-Abo (z. B. Pro), melden Sie sich
+beim Start mit "/login" an.
