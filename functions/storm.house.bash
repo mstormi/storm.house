@@ -16,6 +16,8 @@
 ## #5 (optional when #2/#3 = "bat hybrid|meter|inverter"): inverter (see #1=pv)
 ## #5 (optional) cardinal number of inverter
 ## #5 (optional) Modbus ID of logger
+## #6 (optional when #1 = "pv"): user name to access inverter
+## #7 (optional when #1 = "pv"): password to access inverter
 ##
 ##    setup_pv_config(String element,String device type,String device IP,Number modbus ID,Number inverter number)
 ##
@@ -44,7 +46,7 @@ setup_pv_config() {
     device="${1:-pv}"
     # shellcheck disable=SC2154
     case "${device}" in
-      pv) default=${2:-$invertertype}; ip=${3:-inverterip}; mbid=${4:-${invertermodbusid}};
+      pv) default=${2:-$invertertype}; ip=${3:-inverterip}; mbid=${4:-${invertermodbusid}}; muser=${6:-}; mpass=${7:-};
 	  if [[ ${default} == "sofarsolar" ]]; then model=${4:-${pvmodel}}; serial=${5:-${pvserial}}; fi
 	  ;;
       bat) default=${batterytype}; ip=${3:-batteryip}; mbid=${4:-${batterymodbusid}}; authToken=${6:-${batteryauthtoken}};;
@@ -92,6 +94,22 @@ setup_pv_config() {
         if [[ $muser == "NULL" ]]; then muser=""; fi
         if [[ $mpass == "NULL" ]]; then mpass=""; fi
         sed -i "s|%SERIAL|${serial}|;s|%USER|${muser}|;s|%PASS|${mpass}|" "${workfile}"
+      fi
+
+      if [[ "${device}" == "pv" ]]; then
+        if [[ $muser == "NULL" ]]; then muser=""; fi
+        if [[ $mpass == "NULL" ]]; then mpass=""; fi
+        if [[ -z $muser || -z $mpass ]]; then
+          # ohne Zugangsdaten die Parameter ganz weglassen, sonst versucht das Binding eine Anmeldung mit leeren Werten
+          sed -i 's|, username="%USER", password="%PASS"||' "${workfile}"
+        else
+          # shellcheck disable=SC2001
+          # erst \ und " für den String in der .things-Datei, dann \, & und | für sed maskieren
+          muser="$(sed 's/[\"]/\\&/g' <<< "$muser" | sed 's/[\&|]/\\&/g')"
+          # shellcheck disable=SC2001
+          mpass="$(sed 's/[\"]/\\&/g' <<< "$mpass" | sed 's/[\&|]/\\&/g')"
+          sed -i "s|%USER|${muser}|;s|%PASS|${mpass}|" "${workfile}"
+        fi
       fi
 
       if [[ "${device}" == "pv" && "${default}" == "sofarsolar" ]]; then
