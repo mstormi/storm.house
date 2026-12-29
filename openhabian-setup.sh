@@ -13,8 +13,8 @@
 # für storm.house immer diese package-Versionen installieren
 # überschreibt defaults in openhabian.conf
 
-openhabForcePkg=5.2.5-1
-evccForcePkg=0.320.0
+#openhabForcePkg=5.3.0-1
+#evccForcePkg=0.321.1
 
 
 configFile="/etc/openhabian.conf"
